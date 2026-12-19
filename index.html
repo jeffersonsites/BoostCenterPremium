@@ -22,6 +22,9 @@
             --primary: #10b981;
             --primary-hover: #059669;
             --accent: #eab308;
+            --warning: #f59e0b;
+            --warning-bg: rgba(245, 158, 11, 0.08);
+            --warning-border: rgba(245, 158, 11, 0.35);
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --border-color: #2e3c51;
@@ -82,6 +85,7 @@
             display: flex;
             gap: 2rem;
             list-style: none;
+            align-items: center;
         }
 
         .nav-links a {
@@ -93,6 +97,18 @@
 
         .nav-links a:hover {
             color: var(--primary);
+        }
+
+        /* Destaque para a aba de Aviso Importante */
+        .nav-links a.nav-warning {
+            color: var(--warning);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .nav-links a.nav-warning:hover {
+            color: #fbbf24;
         }
 
         .btn-premium {
@@ -321,6 +337,114 @@
             font-size: 0.95rem;
         }
 
+        /* Nova Seção: Aviso Importante */
+        .warning-section {
+            padding: 5rem 2rem;
+            background-color: #0e1422;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .warning-container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: var(--bg-panel);
+            border: 1px solid var(--warning-border);
+            border-radius: 16px;
+            padding: 2.8rem;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+        }
+
+        .warning-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--warning-bg);
+            color: var(--warning);
+            border: 1px solid var(--warning-border);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.2rem;
+        }
+
+        .warning-container h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .warning-lead {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .warning-highlight {
+            background: var(--warning-bg);
+            border-left: 4px solid var(--warning);
+            padding: 1.2rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0 2rem;
+            color: #e2e8f0;
+            font-size: 0.98rem;
+        }
+
+        .warning-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .warning-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .warning-box h3 {
+            font-size: 1.1rem;
+            color: var(--warning);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .warning-box p, .warning-box li {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        .warning-box ul {
+            padding-left: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .warning-note {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px dashed var(--border-color);
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+        }
+
+        .warning-note i {
+            color: var(--primary);
+            margin-top: 0.25rem;
+        }
+
         /* Seção Licença / Preço */
         .pricing {
             padding: 5rem 2rem;
@@ -465,6 +589,9 @@
             .nav-links {
                 display: none;
             }
+            .warning-container {
+                padding: 1.8rem;
+            }
         }
     </style>
 </head>
@@ -479,6 +606,7 @@
             <ul class="nav-links">
                 <li><a href="#recursos">Recursos</a></li>
                 <li><a href="#como-funciona">Como Funciona</a></li>
+                <li><a href="#aviso-importante" class="nav-warning">⚠ Aviso importante</a></li>
                 <li><a href="#licenca">Preços</a></li>
             </ul>
             <a href="#licenca" class="btn-premium">
@@ -594,6 +722,46 @@
             </div>
         </section>
 
+        <!-- Nova Seção: ⚠ Aviso Importante -->
+        <section id="aviso-importante" class="warning-section">
+            <div class="warning-container">
+                <span class="warning-badge"><i class="fa-solid fa-triangle-exclamation"></i> Leitura Obrigatória antes de Baixar</span>
+                <h2>⚠ Aviso Importante sobre Segurança e Alertas</h2>
+                <p class="warning-lead">
+                    Por utilizar recursos avançados de otimização, manutenção e diagnóstico diretamente no sistema operacional Windows, alguns navegadores, antivírus ou o próprio <strong>Microsoft Defender</strong> podem exibir alertas de segurança ou bloquear o download automaticamente.
+                </p>
+
+                <div class="warning-highlight">
+                    <strong>Transparência total:</strong> O <strong>BoostCenter</strong> é desenvolvido exclusivamente por mim, <strong>Jefferson Silva</strong>. Ele <strong>não contém vírus, malwares, spywares ou qualquer tipo de código malicioso</strong>. Todos os comandos e rotinas executados são voltados exclusivamente para otimização, limpeza, diagnóstico e reparo do Windows.
+                </div>
+
+                <div class="warning-grid">
+                    <div class="warning-box">
+                        <h3><i class="fa-solid fa-circle-question"></i> Por que isso acontece?</h3>
+                        <p>
+                            Softwares independentes que não possuem assinatura digital paga (certificado EV) e que executam scripts/comandos profundos de limpeza, rede e ajustes do Windows são frequentemente classificados como <strong>"falso positivo"</strong> pelos filtros automáticos da Microsoft e dos navegadores.
+                        </p>
+                    </div>
+
+                    <div class="warning-box">
+                        <h3><i class="fa-solid fa-shield-virus"></i> Como baixar e executar sem bloqueios</h3>
+                        <ul>
+                            <li><strong>Desative temporariamente o antivírus</strong> (e a Proteção em tempo real do Windows Defender) antes de baixar e extrair o arquivo.</li>
+                            <li>Se o <strong>navegador</strong> bloquear o download, clique em <em>Manter arquivo</em> ou pressione <strong>Ctrl + J</strong> e autorize o arquivo.</li>
+                            <li>Se o <strong>Windows SmartScreen</strong> aparecer, clique em <em>"Mais informações"</em> e depois em <em>"Executar assim mesmo"</em>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="warning-note">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <p>
+                        <strong>Dica:</strong> Caso prefira manter seu antivírus ativado durante o uso, basta adicionar a pasta onde você extraiu o BoostCenter nas <strong>Exclusões</strong> do Windows Defender para evitar que o executável ou o updater sejam apagados automaticamente.
+                    </p>
+                </div>
+            </div>
+        </section>
+
         <!-- Seção de Licença / Preço -->
         <section id="licenca" class="pricing">
             <div class="section-header">
@@ -612,8 +780,8 @@
                     <li><i class="fa-solid fa-check"></i> Executável Portátil (Sem instalação)</li>
                     <li><i class="fa-solid fa-check"></i> Módulo Updater Automático Incluso</li>
                     <li><i class="fa-solid fa-check"></i> Sistema de Licença Online Ativa</li>
-                    <li><i class="fa-solid fa-check"></i> botão instalar dependências</li>
-                    <li><i class="fa-solid fa-check"></i> Limpeza Extrema & otimização completa</li>
+                    <li><i class="fa-solid fa-check"></i> Botão Instalar Dependências</li>
+                    <li><i class="fa-solid fa-check"></i> Limpeza Extrema & Otimização Completa</li>
                     <li><i class="fa-solid fa-check"></i> Otimização de Rede & Reparo do Windows</li>
                     <li><i class="fa-solid fa-check"></i> Suporte Técnico Exclusivo</li>
                 </ul>
@@ -625,3 +793,22 @@
                     </a>
                     
                     <!-- LINK COMPRA SEU DISCORD -->
+                    <a href="https://discord.gg/Nu9E5nhyY" class="btn-discord" target="_blank">
+                        <i class="fa-brands fa-discord"></i> Comprar via Discord
+                    </a>
+                </div>
+
+                <div class="trial-banner">
+                    Quer testar antes de comprar? <a href="https://wa.me/12981518844?text=Olá,%20gostaria%20de%20solicitar%20uma%20Key%20de%20teste%20do%20BoostCenter" target="_blank">Solicite sua Key de teste grátis</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 BoostCenter — Desenvolvido exclusivamente por Jefferson Silva. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
